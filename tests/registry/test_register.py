@@ -1,7 +1,7 @@
 import pytest
 from registry.register import Register
 
-VALID_EMAIL = "n.neychev@draftkings.com"
+VALID_EMAIL = "user@example.com"
 VALID_PASSWORD = "Niki2005!"
 
 @pytest.fixture

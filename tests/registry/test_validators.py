@@ -1,14 +1,14 @@
 import pytest
 from registry.validators import validate_email, validate_password
 
-@pytest.mark.parametrize("email", ["nikola", "@n.neychev@draftkings.com", " n.neychev@draftkings.com", 
-                                   "n.neychev.draftkings.com", "n.neychev@", "n.neychev@draftkingscom", 
-                                   "n.neychev@draftkings.", "n neychev@draftkings.com", ""])
+@pytest.mark.parametrize("email", ["username", "@first.last@example.com", " first.last@example.com", 
+                                   "first.last.example.com", "first.last@", "first.last@examplecom", 
+                                   "first.last@example.", "first last@example.com", ""])
 def test_invalid_email_raises(email):
     with pytest.raises(ValueError, match="Invalid email!"):
         validate_email(email)
 
-@pytest.mark.parametrize("email", ["n.neychev@draftkings.com", "niki2005!@draftkings.com"])
+@pytest.mark.parametrize("email", ["first.last@example.com", "user2005!@example.com"])
 def test_valid_email_returns_value(email):
     assert validate_email(email) == email
 

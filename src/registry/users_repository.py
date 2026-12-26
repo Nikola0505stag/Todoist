@@ -46,6 +46,10 @@ class UsersRepository:
         Returns:
             A list of user dicts, or an empty list if the file is
             missing or empty.
+
+        Raises:
+            json.JSONDecodeError: If the file is not valid JSON.
+            ValueError: If the data is not a valid list of users.
         """
         if not self.file.exists():
             return []

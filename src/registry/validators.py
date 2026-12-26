@@ -2,16 +2,24 @@ import re
 EMAIL_REGEX = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 
 def validate_email(value: str) -> str:
-    """ Function to validate the email
+    """Return the email if it is valid.
 
-    Used in the register.py class for validating
+    Raises:
+        ValueError: If the email doesn't match EMAIL_REGEX.
     """
-
     if EMAIL_REGEX.fullmatch(value):
         return value
     raise ValueError("Invalid email!")
 
 def validate_password(value: str) -> str:
+    """Return the password if it meets all the rules.
+
+    It needs at least 8 characters, a lowercase and an uppercase
+    letter, a digit and a special character, and no whitespace.
+
+    Raises:
+        ValueError: With a message naming the first rule it breaks.
+    """
     if len(value) < 8:
         raise ValueError("Password must be at least 8 characters!")
     if not re.search(r"[a-z]", value):

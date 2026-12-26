@@ -63,7 +63,7 @@ def test_add_raises_when_the_email_is_already_registered(repo):
     users = [{"email": "user1@example.com", "password": "password1"}]
     repo.file.write_text(json.dumps(users))
     with pytest.raises(ValueError):
-        repo.add("user1@example.com", "password1")
+        repo.add("user1@example.com", "other1")
 
 def test_add_adds_the_data_into_the_file(repo):
     users = [{"email": "user1@example.com", "password": "password1"}]
