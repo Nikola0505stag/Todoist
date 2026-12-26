@@ -3,6 +3,9 @@
 from pathlib import Path
 import json
 
+EXPECTED_KEYS = {"email", "password"}
+
+
 class UsersRepository:
     """Stores registered users as a JSON list in a file.
 
@@ -18,6 +21,25 @@ class UsersRepository:
         """
         self.file = Path(file)
 
+    @staticmethod
+    def _check_users(data) -> list[dict]:
+        """Return the data if it is a valid list of users.
+
+        Each user must be a dict with exactly the email and password
+        keys, both strings.
+
+        Raises:
+            ValueError: If the data is not a list or any user is invalid.
+        """
+        if not isinstance(data, list):
+            raise ValueError("Users file must contain a list")
+        for user in data:
+            if not isinstance(user, dict) or set(user) != EXPECTED_KEYS:
+                raise ValueError(f"Invalid user entry: {user!r}")
+            if not isinstance(user["email"], str) or not isinstance(user["password"], str):
+                raise ValueError(f"Email and password must be strings: {user!r}")
+        return data
+
     def load(self) -> list[dict]:
         """Return all registered users.
 
@@ -30,7 +52,7 @@ class UsersRepository:
         text = self.file.read_text(encoding="utf-8").strip()
         if not text:
             return []
-        return json.loads(text)
+        return UsersRepository._check_users(json.loads(text))
 
     @staticmethod
     def _email_taken(users: list[dict], email: str) -> bool:
