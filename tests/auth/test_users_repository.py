@@ -1,6 +1,6 @@
 import pytest
 import json
-from registry.users_repository import UsersRepository
+from auth.users_repository import UsersRepository
 
 @pytest.fixture
 def repo(tmp_path):

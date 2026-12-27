@@ -1,5 +1,5 @@
 import pytest
-from registry.validators import validate_email, validate_password
+from auth.validators import validate_email, validate_password
 
 @pytest.mark.parametrize("email", ["username", "@first.last@example.com", " first.last@example.com", 
                                    "first.last.example.com", "first.last@", "first.last@examplecom", 

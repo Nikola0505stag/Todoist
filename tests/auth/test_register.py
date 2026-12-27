@@ -1,5 +1,5 @@
 import pytest
-from registry.register import Register
+from auth.register import Register
 
 VALID_EMAIL = "user@example.com"
 VALID_PASSWORD = "Niki2005!"
