@@ -1,6 +1,7 @@
 """Login of registered users with email and password."""
 
 from .validators import validate_email, validate_password
+from .auth_exceptions import IncorrectPasswordException, UserNotFoundException
 
 class Login:
     """Logs in a registered user with email and password.
@@ -42,23 +43,22 @@ class Login:
         self._password = validate_password(value)
 
     @staticmethod
-    def _check_account_exists_and_password_is_valid(users: list[dict], email, password) -> bool:
+    def _check_account_exists_and_password_is_valid(users: list[dict], email, password) -> str:
         """Check the email and password against the registered users.
 
         Returns:
-            True if both match, False if the email is not registered.
+            The email if both match.
 
         Raises:
-            ValueError: If the email is registered but the password is wrong.
+            UserNotFoundException: If the email is not registered.
+            IncorrectPasswordException: If the password is wrong.
         """
         for user in users:
             if user.get("email") == email:
                 if user.get("password") == password:
-                    return True
-                else:
-                    raise ValueError("Incorrect password!")
-
-        return False
+                    return email
+                raise IncorrectPasswordException()
+        raise UserNotFoundException()
 
     def login(self, users: list[dict]) -> None:
         """Log the user in and store their email in logged_in_user.
@@ -67,9 +67,7 @@ class Login:
             users: The registered users, as returned by UsersRepository.load().
 
         Raises:
-            ValueError: If the email is not registered or the password is wrong.
+            UserNotFoundException: If the email is not registered.
+            IncorrectPasswordException: If the password is wrong.
         """
-        if Login._check_account_exists_and_password_is_valid(users, self.email, self.password):
-            self.logged_in_user = self.email
-            return
-        raise ValueError("Invalid login details, can't log in!")
+        self.logged_in_user = Login._check_account_exists_and_password_is_valid(users, self.email, self.password)
